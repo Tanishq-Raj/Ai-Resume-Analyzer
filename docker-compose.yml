@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  resume-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-resume-analyzer
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/app
+      - ./temp:/app/temp
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
